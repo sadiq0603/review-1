@@ -1,122 +1,58 @@
-import React, { useContext } from "react";
-import DashboardLayout from "../../components/layout/DashboardLayout";
-import { AppContext } from "../../context/AppContext";
+import React, { useState } from 'react';
 
-function ReportsManager() {
+const ReportsManager = () => {
+    const [reportType, setReportType] = useState('student');
+    const [exportFormat, setExportFormat] = useState('pdf');
 
-  const {
-    studentList,
-    assessmentList,
-    courseList
-  } = useContext(AppContext);
+    const handleGenerateReport = () => {
+        alert(`Generating ${reportType} report...`);
+        // Add logic for generating student, course outcome, and overall performance reports
+    };
 
-  // calculate average marks per student
+    const handleExportReport = () => {
+        alert(`Exporting report in ${exportFormat} format...`);
+        // Add logic for exporting reports to PDF or Excel
+    };
 
-  const getStudentAverage = (studentId) => {
+    return (
+        <div>
+            <h2>Reports Manager</h2>
 
-    const studentMarks = assessmentList.filter(
-      a => a.studentId === studentId
-    );
+            {/* Report Generation */}
+            <section>
+                <h3>Generate Reports</h3>
+                <select value={reportType} onChange={(e) => setReportType(e.target.value)}>
+                    <option value="student">Student Report</option>
+                    <option value="course_outcome">Course Outcome Report</option>
+                    <option value="overall_performance">Overall Performance Report</option>
+                </select>
+                <button onClick={handleGenerateReport}>Generate</button>
+            </section>
 
-    if (studentMarks.length === 0)
-      return 0;
+            {/* Performance Analysis */}
+            <section>
+                <h3>Performance Analysis</h3>
+                <div>
+                    <h4>Student-wise Performance</h4>
+                    {/* Placeholder for student performance chart */}
+                </div>
+                <div>
+                    <h4>Class-wise Performance</h4>
+                    {/* Placeholder for class performance chart */}
+                </div>
+            </section>
 
-    const total =
-      studentMarks.reduce(
-        (sum, a) => sum + a.marks,
-        0
-      );
-
-    return (total / studentMarks.length).toFixed(2);
-
-  };
-
-  // weak students
-
-  const weakStudents =
-    studentList.filter(student =>
-      getStudentAverage(student.id) < 40
-    );
-
-  // overall average
-
-  const overallAverage =
-    assessmentList.length === 0
-      ? 0
-      :
-      (
-        assessmentList.reduce(
-          (sum, a) => sum + a.marks,
-          0
-        ) / assessmentList.length
-      ).toFixed(2);
-
-  return (
-
-    <DashboardLayout>
-
-      <h1>Academic Reports</h1>
-
-      <h3>Overall Average: {overallAverage}%</h3>
-
-      <h3>Total Students: {studentList.length}</h3>
-
-      <h3>Total Courses: {courseList.length}</h3>
-
-      <hr />
-
-      <h2>Student Performance Report</h2>
-
-      {studentList.map(student => (
-
-        <div key={student.id}
-          style={{
-            padding: "10px",
-            border: "1px solid gray",
-            margin: "10px"
-          }}>
-
-          <p>Name: {student.name}</p>
-
-          <p>ID: {student.id}</p>
-
-          <p>
-            Average Marks:
-            {getStudentAverage(student.id)}%
-          </p>
-
+            {/* Export Options */}
+            <section>
+                <h3>Export Reports</h3>
+                <select value={exportFormat} onChange={(e) => setExportFormat(e.target.value)}>
+                    <option value="pdf">PDF</option>
+                    <option value="excel">Excel</option>
+                </select>
+                <button onClick={handleExportReport}>Export</button>
+            </section>
         </div>
-
-      ))}
-
-      <hr />
-
-      <h2>Weak Students (Below 40%)</h2>
-
-      {weakStudents.length === 0
-        ?
-        <p>No weak students</p>
-        :
-        weakStudents.map(student => (
-
-          <div key={student.id}
-            style={{
-              padding: "10px",
-              background: "#ffe4e6",
-              margin: "10px"
-            }}>
-
-            {student.name}
-
-          </div>
-
-        ))
-      }
-
-    </DashboardLayout>
-
-  );
-
-}
+    );
+};
 
 export default ReportsManager;

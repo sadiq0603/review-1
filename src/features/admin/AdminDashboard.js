@@ -1,31 +1,36 @@
-import React,{useContext} from "react";
-import {AppContext} from "../../context/AppContext";
+import React, { useContext } from "react";
+import { AppContext } from "../../context/AppContext";
 import DashboardLayout from "../../components/layouts/DashboardLayout";
+import Card from "../../components/ui/Card";
 
-function AdminDashboard(){
+const AdminDashboard = () => {
 
-const {studentList,assessmentList} =
-useContext(AppContext);
+  const {
+    studentList,
+    assessmentList,
+    getWeakStudents
+  } = useContext(AppContext);
 
-const avg =
-assessmentList.reduce(
-(sum,a)=>sum+a.marks,0
-)/assessmentList.length || 0;
+  const weakStudents = getWeakStudents();
 
-return(
+  return (
+    <DashboardLayout>
 
-<DashboardLayout>
+      <h2>Admin Dashboard</h2>
 
-<h1>Admin Analytics Dashboard</h1>
+      <div style={{ display: "flex" }}>
+        <Card title="Total Students" value={studentList.length} />
+        <Card title="Total Assessments" value={assessmentList.length} />
+        <Card title="Weak Students" value={weakStudents.length} />
+      </div>
 
-<h3>Total Students: {studentList.length}</h3>
+      <h3>Weak Students</h3>
+      {weakStudents.map(s => (
+        <div key={s.id}>{s.name}</div>
+      ))}
 
-<h3>Average Marks: {avg.toFixed(2)}</h3>
-
-</DashboardLayout>
-
-);
-
-}
+    </DashboardLayout>
+  );
+};
 
 export default AdminDashboard;

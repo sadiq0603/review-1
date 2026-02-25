@@ -1,27 +1,38 @@
-import React,{useContext} from "react";
-import {AppContext} from "../../context/AppContext";
+import React, { useContext } from "react";
+import { AppContext } from "../../context/AppContext";
 import DashboardLayout from "../../components/layouts/DashboardLayout";
+import Card from "../../components/ui/Card";
 
 function StudentDashboard(){
 
-const {assessmentList} =
-useContext(AppContext);
+  const {
+    assessmentList,
+    getStudentAverage
+  } = useContext(AppContext);
 
-return(
+  const studentId = "S001";
 
-<DashboardLayout>
+  const avg = getStudentAverage(studentId);
 
-<h2>Your Performance</h2>
+  return(
 
-{assessmentList.map(a=>(
-<div key={a.id}>
-Marks: {a.marks}
-</div>
-))}
+    <DashboardLayout>
 
-</DashboardLayout>
+      <h2>Your Performance</h2>
 
-);
+      <Card title="Average Marks" value={avg} />
+
+      {assessmentList
+        .filter(a => a.studentId === studentId)
+        .map(a => (
+          <div key={a.id}>
+            {a.name} : {a.marks}
+          </div>
+      ))}
+
+    </DashboardLayout>
+
+  );
 
 }
 

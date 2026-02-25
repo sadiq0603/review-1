@@ -1,42 +1,25 @@
-import React, { useContext, useState } from "react";
-import { AppContext } from "../../context/AppContext";
-import DashboardLayout from "../../components/layout/DashboardLayout";
+import React from 'react';
 
-function CourseManager(){
+const CourseManager = () => {
+    return (
+        <div>
+            <h2>Course Manager</h2>
 
-const { courseList, addCourse } =
-useContext(AppContext);
+            {/* Add Course Button */}
+            <button>Create Course</button>
 
-const [name,setName]=useState("");
-
-return(
-
-<DashboardLayout>
-
-<h2>Courses</h2>
-
-<input
-placeholder="Course Name"
-onChange={(e)=>setName(e.target.value)}
-/>
-
-<button onClick={()=>addCourse({
-id:Date.now().toString(),
-name
-})}>
-Add Course
-</button>
-
-{courseList.map(course=>(
-<div key={course.id}>
-{course.name}
-</div>
-))}
-
-</DashboardLayout>
-
-);
-
-}
+            {/* Course List */}
+            <ul>
+                {/* Example Course Item */}
+                <li>
+                    <span>Software Engineering</span>
+                    <button>Edit</button>
+                    <button>Delete</button>
+                    <button>Assign Outcomes</button>
+                </li>
+            </ul>
+        </div>
+    );
+};
 
 export default CourseManager;

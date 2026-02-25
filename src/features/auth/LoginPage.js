@@ -6,13 +6,24 @@ function LoginPage() {
   const navigate = useNavigate();
 
   const [role, setRole] = useState("admin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const login = () => {
 
-    if(role === "admin")
-      navigate("/admin");
-    else
-      navigate("/student");
+    if (role === "admin") {
+      if (email === "admin@gmail.com" && password === "123456") {
+        navigate("/admin");
+      } else {
+        alert("Invalid Admin Credentials");
+      }
+    } else {
+      if (email === "student@gmail.com" && password === "123456") {
+        navigate("/student");
+      } else {
+        alert("Invalid Student Credentials");
+      }
+    }
 
   };
 
@@ -51,6 +62,35 @@ function LoginPage() {
           <option value="student">Student</option>
 
         </select>
+
+        <input
+          placeholder="Username"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={{
+            width: '100%',
+            padding: '10px',
+            marginBottom: '20px',
+            borderRadius: '5px',
+            border: '1px solid #ddd',
+            boxSizing: 'border-box'
+          }}
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={{
+            width: '100%',
+            padding: '10px',
+            marginBottom: '20px',
+            borderRadius: '5px',
+            border: '1px solid #ddd',
+            boxSizing: 'border-box'
+          }}
+        />
 
         <button onClick={login} style={{
           width: '100%',

@@ -15,7 +15,7 @@ export const AppProvider = ({ children }) => {
   const [assessmentList, setAssessmentList] = useState(assessments);
   const [outcomeList, setOutcomeList] = useState(outcomes);
 
-  // STUDENT MANAGEMENT
+  // ---------------- STUDENT MANAGEMENT ----------------
 
   const addStudent = (student) => {
     setStudentList([...studentList, student]);
@@ -25,42 +25,80 @@ export const AppProvider = ({ children }) => {
     setStudentList(studentList.filter(s => s.id !== id));
   };
 
-  // COURSE MANAGEMENT
+  // ---------------- COURSE MANAGEMENT ----------------
 
   const addCourse = (course) => {
     setCourseList([...courseList, course]);
   };
 
-  // ASSESSMENT MANAGEMENT
+  const deleteCourse = (id) => {
+    setCourseList(courseList.filter(c => c.id !== id));
+  };
+
+  // ---------------- ASSESSMENT MANAGEMENT ----------------
 
   const addAssessment = (assessment) => {
     setAssessmentList([...assessmentList, assessment]);
   };
 
-  // OUTCOME MANAGEMENT
+  const updateMarks = (id, marks) => {
+    setAssessmentList(
+      assessmentList.map(a =>
+        a.id === id ? { ...a, marks } : a
+      )
+    );
+  };
+
+  // ---------------- OUTCOME MANAGEMENT ----------------
 
   const addOutcome = (outcome) => {
     setOutcomeList([...outcomeList, outcome]);
   };
 
+  // ---------------- ANALYTICS ----------------
+
+  const getStudentAverage = (studentId) => {
+    const studentMarks = assessmentList.filter(
+      a => a.studentId === studentId
+    );
+
+    if (studentMarks.length === 0) return 0;
+
+    return (
+      studentMarks.reduce((sum, a) => sum + a.marks, 0) /
+      studentMarks.length
+    );
+  };
+
+  const getWeakStudents = () => {
+    return studentList.filter(
+      s => getStudentAverage(s.id) < 40
+    );
+  };
+
   return (
-    <AppContext.Provider value={{
+    <AppContext.Provider
+      value={{
+        studentList,
+        courseList,
+        assessmentList,
+        outcomeList,
 
-      studentList,
-      courseList,
-      assessmentList,
-      outcomeList,
+        addStudent,
+        deleteStudent,
 
-      addStudent,
-      deleteStudent,
+        addCourse,
+        deleteCourse,
 
-      addCourse,
+        addAssessment,
+        updateMarks,
 
-      addAssessment,
+        addOutcome,
 
-      addOutcome
-
-    }}>
+        getStudentAverage,
+        getWeakStudents
+      }}
+    >
       {children}
     </AppContext.Provider>
   );

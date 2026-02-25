@@ -2,41 +2,38 @@ import React, { useContext, useState } from "react";
 import { AppContext } from "../../context/AppContext";
 import DashboardLayout from "../../components/layouts/DashboardLayout";
 
-function AssessmentManager(){
+const AssessmentManager = () => {
 
-const { assessmentList, addAssessment } =
-useContext(AppContext);
+  const { addAssessment } = useContext(AppContext);
 
-const [marks,setMarks]=useState("");
+  const [marks, setMarks] = useState("");
 
-return(
+  const handleAdd = () => {
+    addAssessment({
+      id: Date.now().toString(),
+      studentId: "S001",
+      courseId: "C001",
+      name: "Test",
+      marks: Number(marks)
+    });
+    setMarks("");
+  };
 
-<DashboardLayout>
+  return (
+    <DashboardLayout>
 
-<h2>Assessments</h2>
+      <h2>Assessment Manager</h2>
 
-<input
-placeholder="Marks"
-onChange={(e)=>setMarks(e.target.value)}
-/>
+      <input
+        placeholder="Marks"
+        value={marks}
+        onChange={e => setMarks(e.target.value)}
+      />
 
-<button onClick={()=>addAssessment({
-id:Date.now().toString(),
-marks:Number(marks)
-})}>
-Add Marks
-</button>
+      <button onClick={handleAdd}>Add Assessment</button>
 
-{assessmentList.map(a=>(
-<div key={a.id}>
-Marks: {a.marks}
-</div>
-))}
-
-</DashboardLayout>
-
-);
-
-}
+    </DashboardLayout>
+  );
+};
 
 export default AssessmentManager;
